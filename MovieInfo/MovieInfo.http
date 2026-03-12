@@ -1,0 +1,38 @@
+@MovieInfo_HostAddress = http://localhost:5018
+
+### Get all local movies
+GET {{MovieInfo_HostAddress}}/api/movies
+Accept: application/json
+
+### Get local movie by id
+GET {{MovieInfo_HostAddress}}/api/movies/1
+Accept: application/json
+
+### Search local + external
+GET {{MovieInfo_HostAddress}}/api/movies/search?query=inception
+Accept: application/json
+
+### Create local movie
+POST {{MovieInfo_HostAddress}}/api/movies
+Content-Type: application/json
+
+{
+  "title": "The Matrix",
+  "genre": "Sci-Fi",
+  "year": 1999
+}
+
+### Delete local movie
+DELETE {{MovieInfo_HostAddress}}/api/movies/2
+
+### External movie info by name
+GET {{MovieInfo_HostAddress}}/api/external/Interstellar
+Accept: application/json
+
+
+GET /api/movies
+GET /api/movies/{id}
+GET /api/movies/search?query=... (local + external aggregate)
+POST /api/movies
+DELETE /api/movies/{id}
+GET /api/external/{name}
