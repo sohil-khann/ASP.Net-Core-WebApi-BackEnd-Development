@@ -1,0 +1,52 @@
+2026-03-22 23:46:35.042 +05:30 [INF] Executed DbCommand (26ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2026-03-22 23:46:35.195 +05:30 [INF] Executed DbCommand (41ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF EXISTS
+    (SELECT *
+     FROM [sys].[objects] o
+     WHERE [o].[type] = 'U'
+     AND [o].[is_ms_shipped] = 0
+     AND NOT EXISTS (SELECT *
+         FROM [sys].[extended_properties] AS [ep]
+         WHERE [ep].[major_id] = [o].[object_id]
+             AND [ep].[minor_id] = 0
+             AND [ep].[class] = 1
+             AND [ep].[name] = N'microsoft_database_tools_support'
+    )
+)
+SELECT 1 ELSE SELECT 0
+2026-03-22 23:46:35.556 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[Role] = N'Admin') THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-03-22 23:46:35.631 +05:30 [INF] User profile is available. Using 'C:\Users\Asus\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-03-22 23:46:36.040 +05:30 [INF] Now listening on: https://localhost:7059
+2026-03-22 23:46:36.044 +05:30 [INF] Now listening on: http://localhost:5157
+2026-03-22 23:46:36.300 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-03-22 23:46:36.302 +05:30 [INF] Hosting environment: Development
+2026-03-22 23:46:36.304 +05:30 [INF] Content root path: D:\Acess meditech\Demo\TASKManager
+2026-03-22 23:46:37.392 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7059/swagger/index.html - null null
+2026-03-22 23:46:37.795 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7059/swagger/index.html - 200 null text/html;charset=utf-8 415.9574ms
+2026-03-22 23:46:37.809 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7059/_framework/aspnetcore-browser-refresh.js - null null
+2026-03-22 23:46:37.809 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7059/_vs/browserLink - null null
+2026-03-22 23:46:37.839 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7059/_framework/aspnetcore-browser-refresh.js - 200 14927 application/javascript; charset=utf-8 31.0676ms
+2026-03-22 23:46:37.902 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7059/_vs/browserLink - 200 null text/javascript; charset=UTF-8 94.1597ms
+2026-03-22 23:46:37.984 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7059/swagger/v1/swagger.json - null null
+2026-03-22 23:46:38.012 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7059/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 28.8605ms
+2026-03-22 23:46:51.624 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7059/api/Auth/login - application/json 50
+2026-03-22 23:46:51.774 +05:30 [INF] Executing endpoint 'TASKManager.Controllers.AuthController.Login (TASKManager)'
+2026-03-22 23:46:51.814 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(TASKManager.Dtos.LoginRequest) on controller TASKManager.Controllers.AuthController (TASKManager).
+2026-03-22 23:46:52.077 +05:30 [INF] Executed DbCommand (60ms) [Parameters=[@__request_Username_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[PasswordHash], [u].[Role], [u].[Username]
+FROM [Users] AS [u]
+WHERE [u].[Username] = @__request_Username_0
+2026-03-22 23:46:52.107 +05:30 [WRN] Invalid login attempt for username: string
+2026-03-22 23:46:52.129 +05:30 [INF] Executing UnauthorizedObjectResult, writing value of type 'System.String'.
+2026-03-22 23:46:52.143 +05:30 [INF] Executed action TASKManager.Controllers.AuthController.Login (TASKManager) in 317.0329ms
+2026-03-22 23:46:52.148 +05:30 [INF] Executed endpoint 'TASKManager.Controllers.AuthController.Login (TASKManager)'
+2026-03-22 23:46:52.159 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7059/api/Auth/login - 401 null text/plain; charset=utf-8 534.8201ms

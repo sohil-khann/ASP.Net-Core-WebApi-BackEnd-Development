@@ -1,0 +1,78 @@
+@TASKManager_HostAddress = http://localhost:5157
+@token = paste_your_jwt_token_here
+
+POST {{TASKManager_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "sohil",
+  "password": "User@123",
+  "role": "User"
+}
+
+###
+
+POST {{TASKManager_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "sohil",
+  "password": "User@123"
+}
+
+###
+
+GET {{TASKManager_HostAddress}}/api/tasks
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+POST {{TASKManager_HostAddress}}/api/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Learn ASP.NET Core",
+  "description": "Practice CRUD APIs"
+}
+
+###
+
+PUT {{TASKManager_HostAddress}}/api/tasks/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Learn ASP.NET Core Web API",
+  "description": "Practice CRUD, JWT and EF Core",
+  "isCompleted": false
+}
+
+###
+
+PATCH {{TASKManager_HostAddress}}/api/tasks/1/complete
+Authorization: Bearer {{token}}
+
+###
+
+DELETE {{TASKManager_HostAddress}}/api/tasks/1
+Authorization: Bearer {{token}}
+
+###
+
+POST {{TASKManager_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "Admin@123"
+}
+
+###
+
+GET {{TASKManager_HostAddress}}/api/admin/tasks
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
