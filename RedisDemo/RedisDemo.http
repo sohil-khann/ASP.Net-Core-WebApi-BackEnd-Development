@@ -1,6 +1,0 @@
-@RedisDemo_HostAddress = http://localhost:5272
-
-GET {{RedisDemo_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
